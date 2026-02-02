@@ -1,20 +1,28 @@
 "use client";
 
-import { ConnectionStatus } from "@/components/shell/connection-status";
+import { KPIBar } from "@/components/shell/kpi-bar";
+import { ProjectNav } from "@/components/shell/project-nav";
+import { CompletedSidebar } from "@/components/shell/completed-sidebar";
+import { HiveGrid } from "@/components/hive/hive-grid";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="flex flex-col items-center gap-6 text-center">
-        <div className="flex flex-col items-center gap-3">
-          <h1 className="text-2xl font-semibold text-foreground font-[family-name:var(--font-inter)]">
-            Observatory
-          </h1>
-          <p className="text-sm text-muted-foreground font-[family-name:var(--font-jetbrains-mono)]">
-            NatriX Mission Control v0.1.0
-          </p>
+    <div className="flex flex-col h-screen bg-[#09090b] overflow-hidden">
+      {/* Top: KPI Bar */}
+      <KPIBar />
+
+      {/* Main content area */}
+      <div className="flex flex-1 min-h-0 overflow-hidden">
+        {/* Left: Project Navigator */}
+        <ProjectNav />
+
+        {/* Center: Hive Grid */}
+        <div className="flex-1 overflow-auto">
+          <HiveGrid />
         </div>
-        <ConnectionStatus />
+
+        {/* Right: Completed Sidebar */}
+        <CompletedSidebar />
       </div>
     </div>
   );

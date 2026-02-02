@@ -4,7 +4,14 @@ import { useEffect } from "react";
 import { onHostMessage, sendToHost } from "@/lib/post-message";
 import { useSettingsStore } from "@/stores/settings-store";
 import { useSocketStore } from "@/stores/socket-store";
+import { useAgentStore } from "@/stores/agent-store";
 import { getSocket } from "@/lib/socket";
+import type {
+  AgentEvent,
+  AgentSpan,
+  SpanStartPayload,
+  SpanEndPayload,
+} from "@/types/agent";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const setTheme = useSettingsStore((s) => s.setTheme);
@@ -12,6 +19,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const setProjectFilter = useSettingsStore((s) => s.setProjectFilter);
   const setConnected = useSocketStore((s) => s.setConnected);
   const setReconnecting = useSocketStore((s) => s.setReconnecting);
+  const setLastEventAt = useSocketStore((s) => s.setLastEventAt);
+  const addSpan = useAgentStore((s) => s.addSpan);
+  const completeSpan = useAgentStore((s) => s.completeSpan);
+  const addEvent = useAgentStore((s) => s.addEvent);
 
   // postMessage listener
   useEffect(() => {
@@ -28,7 +39,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
         case "language":
           setLanguage(msg.payload.lang);
           document.documentElement.lang = msg.payload.lang;
-          document.documentElement.dir = msg.payload.lang === "he" ? "rtl" : "ltr";
+          document.documentElement.dir =
+            msg.payload.lang === "he" ? "rtl" : "ltr";
           break;
         case "filter":
           setProjectFilter(msg.payload.project);
@@ -41,13 +53,23 @@ export function Providers({ children }: { children: React.ReactNode }) {
     return cleanup;
   }, [setTheme, setLanguage, setProjectFilter]);
 
-  // Socket.IO connection
+  // Socket.IO connection + agent events
   useEffect(() => {
     const socket = getSocket();
 
     socket.on("connect", () => {
       setConnected(true);
       setReconnecting(false);
+
+      // Fetch current active spans on connect
+      fetch("http://localhost:8000/api/spans/active")
+        .then((res) => (res.ok ? res.json() : []))
+        .then((spans: AgentSpan[]) => {
+          spans.forEach((span) => addSpan(span));
+        })
+        .catch(() => {
+          // Backend may not be running
+        });
     });
 
     socket.on("disconnect", () => {
@@ -68,15 +90,43 @@ export function Providers({ children }: { children: React.ReactNode }) {
       setConnected(false);
     });
 
+    // Agent events
+    socket.on("agent:event", (payload: AgentEvent) => {
+      addEvent(payload);
+      setLastEventAt(payload.timestamp);
+    });
+
+    socket.on("agent:span_start", (payload: SpanStartPayload) => {
+      const span: AgentSpan = {
+        id: payload.span_id,
+        session_id: payload.session_id,
+        parent_span_id: payload.parent_span_id,
+        agent_type: payload.agent_type,
+        project_name: payload.project_name,
+        status: "active",
+        started_at: payload.started_at,
+        ended_at: null,
+        total_events: 0,
+      };
+      addSpan(span);
+    });
+
+    socket.on("agent:span_end", (payload: SpanEndPayload) => {
+      completeSpan(payload.span_id, payload.status, payload.ended_at);
+    });
+
     return () => {
       socket.off("connect");
       socket.off("disconnect");
       socket.off("reconnect_attempt");
       socket.off("reconnect");
       socket.off("reconnect_failed");
+      socket.off("agent:event");
+      socket.off("agent:span_start");
+      socket.off("agent:span_end");
       socket.disconnect();
     };
-  }, [setConnected, setReconnecting]);
+  }, [setConnected, setReconnecting, setLastEventAt, addSpan, completeSpan, addEvent]);
 
   return <>{children}</>;
 }
