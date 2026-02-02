@@ -235,8 +235,8 @@ export function ConstellationCanvas() {
   const spanEvents = useAgentStore((s) => s.spanEvents);
   const projectFilter = useSettingsStore((s) => s.projectFilter);
 
-  const [nodes, setNodes, onNodesChange] = useNodesState([]);
-  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+  const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
+  const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
   const [selectedSpan, setSelectedSpan] = useState<string | null>(null);
 
   // Debounce layout rebuilds

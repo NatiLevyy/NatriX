@@ -333,3 +333,69 @@
   transform: scale(1.5);
   background: rgba(6, 182, 212, 0.6) !important;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Gantt Timeline dark theme overrides (gantt-task-react)
+   ══════════════════════════════════════════════════════════════ */
+
+.gantt-dark-theme ._WuQ0f {
+  background: #09090b;
+}
+
+.gantt-dark-theme .gridBody rect {
+  fill: #09090b;
+}
+
+.gantt-dark-theme .gridBody line,
+.gantt-dark-theme ._35nLX line {
+  stroke: rgba(255, 255, 255, 0.04);
+}
+
+.gantt-dark-theme ._35nLX rect {
+  fill: #0c0c1d;
+}
+
+.gantt-dark-theme ._35nLX text,
+.gantt-dark-theme ._3_ygE text {
+  fill: rgba(255, 255, 255, 0.4);
+}
+
+.gantt-dark-theme text {
+  fill: rgba(255, 255, 255, 0.5);
+}
+
+.gantt-dark-theme ._1KJ6x,
+.gantt-dark-theme ._nI1Xw {
+  fill: rgba(255, 255, 255, 0.7);
+}
+
+.gantt-dark-theme ._RuwuK {
+  stroke: rgba(255, 255, 255, 0.12);
+  fill: rgba(255, 255, 255, 0.12);
+}
+
+.gantt-dark-theme ._CZjuD {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.gantt-dark-theme ._2dZTy:nth-child(even) {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.gantt-dark-theme ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.gantt-dark-theme ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gantt-dark-theme ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.gantt-dark-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

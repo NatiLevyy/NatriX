@@ -32,13 +32,13 @@ const TABS: TabDef[] = [
     id: "flow-board",
     label: "Flow Board",
     icon: <Columns3 className="h-3.5 w-3.5" />,
-    disabled: true,
+    disabled: false,
   },
   {
     id: "timeline",
     label: "Mission Timeline",
     icon: <GanttChart className="h-3.5 w-3.5" />,
-    disabled: true,
+    disabled: false,
   },
 ];
 
@@ -149,7 +149,7 @@ export function ViewSwitcher() {
             {tab.icon}
             <span className="hidden sm:inline">{tab.label}</span>
             {tab.disabled && (
-              <span className="text-[8px] text-white/20 ml-0.5 hidden sm:inline">
+              <span className="text-[8px] text-white/15 ml-0.5 hidden sm:inline">
                 Soon
               </span>
             )}

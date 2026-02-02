@@ -6,30 +6,18 @@ import { CompletedSidebar } from "@/components/shell/completed-sidebar";
 import { ViewSwitcher } from "@/components/shell/view-switcher";
 import { HiveGrid } from "@/components/hive/hive-grid";
 import { ConstellationCanvas } from "@/components/constellation/constellation-canvas";
+import { FlowBoard } from "@/components/flow-board/flow-board";
+import { TimelineView } from "@/components/timeline/timeline-view";
 import { useSettingsStore } from "@/stores/settings-store";
 import { cn } from "@/lib/utils";
-
-function PlaceholderView({ title }: { title: string }) {
-  return (
-    <div className="flex items-center justify-center h-full">
-      <div className="flex flex-col items-center gap-3 text-white/20">
-        <div className="w-14 h-14 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-2xl">
-          &middot;&middot;&middot;
-        </div>
-        <div className="text-center">
-          <p className="text-sm font-medium text-white/30">{title}</p>
-          <p className="text-xs text-white/15 mt-1">Coming soon</p>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export default function Home() {
   const viewMode = useSettingsStore((s) => s.viewMode);
 
   const isHive = viewMode === "hive";
   const isConstellation = viewMode === "constellation";
+  const isFlowBoard = viewMode === "flow-board";
+  const isTimeline = viewMode === "timeline";
 
   return (
     <div className="flex flex-col h-screen bg-[#09090b] overflow-hidden">
@@ -44,9 +32,9 @@ export default function Home() {
         {/* Left: Project Navigator */}
         <ProjectNav />
 
-        {/* Center: Active view */}
+        {/* Center: Active view — all kept mounted with CSS display toggle to preserve state */}
         <div className="flex-1 min-h-0 overflow-hidden relative">
-          {/* Hive: kept mounted, toggled with CSS to preserve terminal state */}
+          {/* The Hive */}
           <div
             className={cn(
               "absolute inset-0 overflow-auto",
@@ -56,7 +44,7 @@ export default function Home() {
             <HiveGrid />
           </div>
 
-          {/* Constellation */}
+          {/* The Constellation */}
           <div
             className={cn(
               "absolute inset-0",
@@ -66,13 +54,25 @@ export default function Home() {
             <ConstellationCanvas />
           </div>
 
-          {/* Placeholders for future views */}
-          {viewMode === "flow-board" && (
-            <PlaceholderView title="Flow Board" />
-          )}
-          {viewMode === "timeline" && (
-            <PlaceholderView title="Mission Timeline" />
-          )}
+          {/* Flow Board */}
+          <div
+            className={cn(
+              "absolute inset-0",
+              isFlowBoard ? "block" : "hidden"
+            )}
+          >
+            <FlowBoard />
+          </div>
+
+          {/* Mission Timeline */}
+          <div
+            className={cn(
+              "absolute inset-0",
+              isTimeline ? "block" : "hidden"
+            )}
+          >
+            <TimelineView />
+          </div>
         </div>
 
         {/* Right: Completed Sidebar (only on Hive view) */}
