@@ -1,0 +1,5 @@
+reflex>=0.8.0
+sqlmodel>=0.0.22
+python-multipart>=0.0.20
+mcp>=1.0.0
+python-socketio>=5.11.0
