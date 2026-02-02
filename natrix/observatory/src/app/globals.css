@@ -236,3 +236,100 @@
 .xterm-viewport::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.2);
 }
+
+/* ══════════════════════════════════════════════════════════════
+   Constellation (React Flow) theme overrides
+   ══════════════════════════════════════════════════════════════ */
+
+/* Animated dashed edges */
+@keyframes constellation-dash {
+  to { stroke-dashoffset: -20; }
+}
+
+/* Node glow animation for active agents */
+.constellation-node-glow {
+  animation: constellation-glow 3s ease-in-out infinite;
+}
+
+@keyframes constellation-glow {
+  0%, 100% { box-shadow: 0 0 20px -4px rgba(6, 182, 212, 0.2); }
+  50% { box-shadow: 0 0 32px -4px rgba(6, 182, 212, 0.4); }
+}
+
+/* React Flow dark theme */
+.constellation-flow .react-flow__background {
+  background-color: #09090b;
+}
+
+.constellation-flow .react-flow__pane {
+  cursor: grab;
+}
+
+.constellation-flow .react-flow__pane:active {
+  cursor: grabbing;
+}
+
+/* Controls styling */
+.constellation-controls .react-flow__controls {
+  background: rgba(12, 12, 29, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.constellation-controls .react-flow__controls-button {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.4);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.constellation-controls .react-flow__controls-button:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(6, 182, 212, 0.8);
+}
+
+.constellation-controls .react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+
+.constellation-controls .react-flow__controls-button svg {
+  fill: currentColor;
+  width: 14px;
+  height: 14px;
+}
+
+/* MiniMap styling */
+.constellation-minimap .react-flow__minimap {
+  background: rgba(12, 12, 29, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+}
+
+/* Selection box */
+.constellation-flow .react-flow__selection {
+  background: rgba(6, 182, 212, 0.05);
+  border: 1px dashed rgba(6, 182, 212, 0.3);
+}
+
+/* Edge markers */
+.constellation-flow .react-flow__edge-path {
+  stroke-linecap: round;
+}
+
+/* Handle hover */
+.constellation-flow .react-flow__handle {
+  transition: all 0.2s ease;
+}
+
+.constellation-flow .react-flow__handle:hover {
+  transform: scale(1.5);
+  background: rgba(6, 182, 212, 0.6) !important;
+}
