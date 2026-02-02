@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">NatriX Vertical - Code Stream</title>
+  <defs>
+    <style>
+      .stream { stroke: #00FF41; fill: none; stroke-linecap: round; }
+      .stream-bright { stroke: #00FF41; fill: none; stroke-linecap: round; filter: url(#glow); }
+      .wordmark { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 38px; font-weight: 300; fill: #00FF41; letter-spacing: 6px; }
+      .bg { fill: #0A0A0A; }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="200" height="260" rx="8"/>
+
+  <g transform="translate(30, 15)">
+    <!-- X streams - larger -->
+    <path class="stream-bright" d="M5,10 Q35,10 70,70 Q105,130 135,130" stroke-width="3.5"/>
+    <path class="stream" d="M0,20 Q32,20 68,75 Q100,125 128,125" stroke-width="2" opacity="0.3"/>
+    <path class="stream" d="M12,3 Q40,3 74,65 Q108,125 140,135" stroke-width="1.2" opacity="0.2"/>
+
+    <path class="stream-bright" d="M135,10 Q105,10 70,70 Q35,130 5,130" stroke-width="3.5"/>
+    <path class="stream" d="M128,20 Q100,20 72,75 Q40,125 12,125" stroke-width="2" opacity="0.3"/>
+    <path class="stream" d="M140,3 Q108,3 74,65 Q38,125 0,135" stroke-width="1.2" opacity="0.2"/>
+
+    <circle cx="70" cy="70" r="7" fill="#00FF41" opacity="0.15"/>
+    <circle cx="70" cy="70" r="3.5" fill="#00FF41" filter="url(#glow)"/>
+
+    <text x="25" y="45" fill="#00FF41" opacity="0.12" font-family="Consolas, monospace" font-size="9">01</text>
+    <text x="95" y="40" fill="#00FF41" opacity="0.1" font-family="Consolas, monospace" font-size="8">11</text>
+    <text x="35" y="110" fill="#00FF41" opacity="0.1" font-family="Consolas, monospace" font-size="7">10</text>
+    <text x="90" y="115" fill="#00FF41" opacity="0.12" font-family="Consolas, monospace" font-size="8">01</text>
+  </g>
+
+  <text x="100" y="215" class="wordmark" text-anchor="middle">NatriX</text>
+</svg>

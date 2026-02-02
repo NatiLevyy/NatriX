@@ -5,7 +5,7 @@ import socketio
 # Create Socket.IO server
 sio = socketio.AsyncServer(
     async_mode="asgi",
-    cors_allowed_origins=["http://localhost:3000", "http://localhost:3001"],
+    cors_allowed_origins=["http://localhost:3000", "http://localhost:3001", "http://localhost:3002"],
     logger=False,
 )
 
@@ -52,3 +52,8 @@ async def broadcast_event(event_data: dict):
 async def broadcast_span(event_name: str, span_data: dict):
     """Broadcast span start/end events."""
     await sio.emit(event_name, span_data, room="all")
+
+
+async def broadcast_project(event_name: str, project_data: dict):
+    """Broadcast project register/inactive events."""
+    await sio.emit(event_name, project_data, room="all")

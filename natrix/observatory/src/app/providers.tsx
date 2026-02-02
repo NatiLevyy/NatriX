@@ -9,6 +9,7 @@ import { getSocket } from "@/lib/socket";
 import type {
   AgentEvent,
   AgentSpan,
+  RegisteredProject,
   SpanStartPayload,
   SpanEndPayload,
 } from "@/types/agent";
@@ -23,6 +24,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
   const addSpan = useAgentStore((s) => s.addSpan);
   const completeSpan = useAgentStore((s) => s.completeSpan);
   const addEvent = useAgentStore((s) => s.addEvent);
+  const registerProject = useAgentStore((s) => s.registerProject);
+  const deactivateProject = useAgentStore((s) => s.deactivateProject);
 
   // postMessage listener
   useEffect(() => {
@@ -67,9 +70,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
         .then((spans: AgentSpan[]) => {
           spans.forEach((span) => addSpan(span));
         })
-        .catch(() => {
-          // Backend may not be running
-        });
+        .catch(() => {});
+
+      // Fetch registered projects on connect
+      fetch("http://localhost:8000/api/projects/active")
+        .then((res) => (res.ok ? res.json() : { projects: [] }))
+        .then((data: { projects: RegisteredProject[] }) => {
+          data.projects.forEach((p) => registerProject(p));
+        })
+        .catch(() => {});
     });
 
     socket.on("disconnect", () => {
@@ -115,6 +124,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
       completeSpan(payload.span_id, payload.status, payload.ended_at);
     });
 
+    // Project events
+    socket.on("project:register", (payload: RegisteredProject) => {
+      registerProject(payload);
+    });
+
+    socket.on("project:inactive", (payload: RegisteredProject) => {
+      deactivateProject(payload.name);
+    });
+
     return () => {
       socket.off("connect");
       socket.off("disconnect");
@@ -124,9 +142,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
       socket.off("agent:event");
       socket.off("agent:span_start");
       socket.off("agent:span_end");
+      socket.off("project:register");
+      socket.off("project:inactive");
       socket.disconnect();
     };
-  }, [setConnected, setReconnecting, setLastEventAt, addSpan, completeSpan, addEvent]);
+  }, [setConnected, setReconnecting, setLastEventAt, addSpan, completeSpan, addEvent, registerProject, deactivateProject]);
 
   return <>{children}</>;
 }

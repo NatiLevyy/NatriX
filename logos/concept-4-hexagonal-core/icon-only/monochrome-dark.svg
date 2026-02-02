@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">NatriX Icon - Hexagonal Core</title>
+  <defs>
+    <style>
+      .hex-outer { fill: none; stroke: #1F2937; stroke-width: 1.5; opacity: 0.3; }
+      .hex-inner { fill: none; stroke: #1F2937; stroke-width: 2; filter: url(#glow); }
+      .n-stroke { stroke: #1F2937; stroke-width: 2.8; fill: none; stroke-linecap: round; stroke-linejoin: round; filter: url(#glow); }
+      .bg { fill: #FFFFFF; }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.8" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="100" height="100" rx="12"/>
+
+  <g transform="translate(50, 50)">
+    <polygon class="hex-outer" points="0,-40 35,-20 35,20 0,40 -35,20 -35,-20"/>
+    <polygon class="hex-inner" points="0,-30 26,-15 26,15 0,30 -26,15 -26,-15"/>
+
+    <polyline class="n-stroke" points="-12,-16 -12,16 12,-16 12,16"/>
+
+    <circle cx="0" cy="-30" r="2" fill="#1F2937" opacity="0.6"/>
+    <circle cx="26" cy="-15" r="2" fill="#1F2937" opacity="0.6"/>
+    <circle cx="26" cy="15" r="2" fill="#1F2937" opacity="0.6"/>
+    <circle cx="0" cy="30" r="2" fill="#1F2937" opacity="0.6"/>
+    <circle cx="-26" cy="15" r="2" fill="#1F2937" opacity="0.6"/>
+    <circle cx="-26" cy="-15" r="2" fill="#1F2937" opacity="0.6"/>
+  </g>
+</svg>

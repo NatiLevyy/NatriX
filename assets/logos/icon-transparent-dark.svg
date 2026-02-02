@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 76" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">NatriX Icon - Dark</title>
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <line x1="38" y1="38" x2="12" y2="12" stroke="#1F2937" stroke-width="1" opacity="0.35"/>
+  <line x1="38" y1="38" x2="12" y2="64" stroke="#1F2937" stroke-width="1" opacity="0.35"/>
+  <line x1="38" y1="38" x2="64" y2="12" stroke="#1F2937" stroke-width="1" opacity="0.35"/>
+  <line x1="38" y1="38" x2="64" y2="64" stroke="#1F2937" stroke-width="1" opacity="0.35"/>
+  <line x1="12" y1="12" x2="64" y2="12" stroke="#1F2937" stroke-width="1.5" opacity="0.75"/>
+  <line x1="12" y1="64" x2="64" y2="64" stroke="#1F2937" stroke-width="1.5" opacity="0.75"/>
+  <line x1="64" y1="12" x2="74" y2="38" stroke="#1F2937" stroke-width="1" opacity="0.35"/>
+  <line x1="64" y1="64" x2="74" y2="38" stroke="#1F2937" stroke-width="1" opacity="0.35"/>
+  <line x1="12" y1="12" x2="2" y2="38" stroke="#1F2937" stroke-width="1" opacity="0.35"/>
+  <line x1="12" y1="64" x2="2" y2="38" stroke="#1F2937" stroke-width="1" opacity="0.35"/>
+  <line x1="38" y1="38" x2="38" y2="6" stroke="#1F2937" stroke-width="1" opacity="0.35"/>
+  <line x1="38" y1="38" x2="38" y2="70" stroke="#1F2937" stroke-width="1" opacity="0.35"/>
+  <circle cx="2" cy="38" r="2.5" fill="#1F2937"/>
+  <circle cx="38" cy="6" r="2" fill="#1F2937"/>
+  <circle cx="38" cy="70" r="2" fill="#1F2937"/>
+  <circle cx="74" cy="38" r="2.5" fill="#1F2937"/>
+  <circle cx="12" cy="12" r="4" fill="#1F2937" filter="url(#glow)"/>
+  <circle cx="12" cy="64" r="4" fill="#1F2937" filter="url(#glow)"/>
+  <circle cx="64" cy="12" r="4" fill="#1F2937" filter="url(#glow)"/>
+  <circle cx="64" cy="64" r="4" fill="#1F2937" filter="url(#glow)"/>
+  <circle cx="38" cy="38" r="9" fill="none" stroke="#1F2937" stroke-width="1.2" opacity="0.3"/>
+  <circle cx="38" cy="38" r="5.5" fill="#1F2937" filter="url(#glow)"/>
+</svg>

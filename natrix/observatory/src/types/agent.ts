@@ -39,3 +39,11 @@ export interface SpanEndPayload {
   ended_at: string;
   summary: string | null;
 }
+
+export interface RegisteredProject {
+  name: string;
+  dir: string;
+  status: "active" | "inactive";
+  last_heartbeat: string;
+  registered_at: string;
+}

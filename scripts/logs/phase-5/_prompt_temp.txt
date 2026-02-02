@@ -1,0 +1,16 @@
+﻿You are executing a GSD build plan for the NatriX project at g:\Projects\NatriX.
+
+Read .gsd/phases/phase-5/PLAN-1.md completely first.
+Read .gsd/phases/phase-5/ARCHITECTURE.md for reference.
+
+Execute ALL tasks in PLAN-1 (Task 1.1, 1.2, 1.3) in order.
+Follow every step exactly as written.
+Verify each acceptance criteria before moving to next task.
+
+IMPORTANT RULES:
+- This is Windows. Use Windows-compatible commands only.
+- For npm/npx commands, run them directly.
+- If create-next-app asks interactive questions, use flags to skip them: --typescript --tailwind --eslint --app --src-dir --import-alias @/* --use-npm
+- When all tasks are done, make a git commit with the message from the plan.
+
+DO NOT ask any questions. DO NOT wait for approval. Execute everything autonomously.

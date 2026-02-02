@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">NatriX Logo Square</title>
+  <defs>
+    <style>
+      .glow { fill: #00FF41; filter: url(#glow); }
+      .dim { fill: #00FF41; opacity: 0.15; }
+      .mid { fill: #00FF41; opacity: 0.4; }
+      .wordmark { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; font-weight: 300; fill: #00FF41; letter-spacing: 4px; }
+      .bg { fill: #0A0A0A; }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="200" height="200" rx="8"/>
+
+  <g transform="translate(45, 25)">
+    <rect class="glow" x="0" y="0" width="8" height="8" rx="1"/>
+    <rect class="glow" x="0" y="18" width="8" height="8" rx="1"/>
+    <rect class="glow" x="0" y="36" width="8" height="8" rx="1"/>
+    <rect class="glow" x="0" y="54" width="8" height="8" rx="1"/>
+    <rect class="glow" x="0" y="72" width="8" height="8" rx="1"/>
+    <rect class="glow" x="0" y="90" width="8" height="8" rx="1"/>
+    <rect class="glow" x="20" y="14" width="8" height="8" rx="1"/>
+    <rect class="glow" x="36" y="30" width="8" height="8" rx="1"/>
+    <rect class="glow" x="52" y="46" width="8" height="8" rx="1"/>
+    <rect class="glow" x="68" y="62" width="8" height="8" rx="1"/>
+    <rect class="glow" x="84" y="78" width="8" height="8" rx="1"/>
+    <rect class="glow" x="100" y="0" width="8" height="8" rx="1"/>
+    <rect class="glow" x="100" y="18" width="8" height="8" rx="1"/>
+    <rect class="glow" x="100" y="36" width="8" height="8" rx="1"/>
+    <rect class="glow" x="100" y="54" width="8" height="8" rx="1"/>
+    <rect class="glow" x="100" y="72" width="8" height="8" rx="1"/>
+    <rect class="glow" x="100" y="90" width="8" height="8" rx="1"/>
+    <rect class="dim" x="20" y="0" width="5" height="5" rx="1"/>
+    <rect class="dim" x="36" y="0" width="5" height="5" rx="1"/>
+    <rect class="dim" x="52" y="0" width="5" height="5" rx="1"/>
+    <rect class="dim" x="68" y="0" width="5" height="5" rx="1"/>
+    <rect class="dim" x="84" y="0" width="5" height="5" rx="1"/>
+    <rect class="dim" x="20" y="36" width="5" height="5" rx="1"/>
+    <rect class="dim" x="36" y="54" width="5" height="5" rx="1"/>
+    <rect class="dim" x="52" y="18" width="5" height="5" rx="1"/>
+    <rect class="dim" x="68" y="36" width="5" height="5" rx="1"/>
+    <rect class="dim" x="84" y="18" width="5" height="5" rx="1"/>
+    <rect class="dim" x="52" y="72" width="5" height="5" rx="1"/>
+    <rect class="dim" x="68" y="90" width="5" height="5" rx="1"/>
+    <rect class="dim" x="36" y="90" width="5" height="5" rx="1"/>
+    <rect class="mid" x="84" y="54" width="5" height="5" rx="1"/>
+    <rect class="mid" x="20" y="72" width="5" height="5" rx="1"/>
+  </g>
+
+  <text x="100" y="160" class="wordmark" text-anchor="middle">NatriX</text>
+</svg>

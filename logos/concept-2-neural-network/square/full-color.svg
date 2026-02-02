@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">NatriX Square - Neural Network</title>
+  <defs>
+    <style>
+      .node { fill: #00FF41; }
+      .node-core { fill: #00FF41; filter: url(#glow); }
+      .link { stroke: #00FF41; stroke-width: 1.2; opacity: 0.35; }
+      .link-active { stroke: #00FF41; stroke-width: 1.8; opacity: 0.75; }
+      .wordmark { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 28px; font-weight: 300; fill: #00FF41; letter-spacing: 4px; }
+      .bg { fill: #0A0A0A; }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="200" height="200" rx="8"/>
+
+  <g transform="translate(35, 18)">
+    <line class="link" x1="65" y1="60" x2="25" y2="20"/>
+    <line class="link" x1="65" y1="60" x2="25" y2="100"/>
+    <line class="link" x1="65" y1="60" x2="105" y2="20"/>
+    <line class="link" x1="65" y1="60" x2="105" y2="100"/>
+    <line class="link-active" x1="25" y1="20" x2="105" y2="20"/>
+    <line class="link-active" x1="25" y1="100" x2="105" y2="100"/>
+    <line class="link" x1="105" y1="20" x2="125" y2="60"/>
+    <line class="link" x1="105" y1="100" x2="125" y2="60"/>
+    <line class="link" x1="25" y1="20" x2="5" y2="60"/>
+    <line class="link" x1="25" y1="100" x2="5" y2="60"/>
+
+    <circle class="node" cx="5" cy="60" r="3.5"/>
+    <circle class="node" cx="125" cy="60" r="3.5"/>
+    <circle class="node-core" cx="25" cy="20" r="5.5"/>
+    <circle class="node-core" cx="25" cy="100" r="5.5"/>
+    <circle class="node-core" cx="105" cy="20" r="5.5"/>
+    <circle class="node-core" cx="105" cy="100" r="5.5"/>
+    <circle cx="65" cy="60" r="12" fill="none" stroke="#00FF41" stroke-width="1.5" opacity="0.3"/>
+    <circle class="node-core" cx="65" cy="60" r="7.5"/>
+  </g>
+
+  <text x="100" y="168" class="wordmark" text-anchor="middle">NatriX</text>
+</svg>

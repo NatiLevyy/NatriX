@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { AgentSpan, AgentEvent } from "@/types/agent";
+import type { AgentSpan, AgentEvent, RegisteredProject } from "@/types/agent";
 
 const MAX_COMPLETED_SPANS = 20;
 const MAX_EVENTS_PER_SPAN = 200;
@@ -9,6 +9,7 @@ interface AgentState {
   completedSpans: AgentSpan[];
   spanEvents: Map<string, AgentEvent[]>;
   activeProjects: Set<string>;
+  registeredProjects: Map<string, RegisteredProject>;
   totalEventsToday: number;
   totalErrors: number;
 
@@ -17,11 +18,19 @@ interface AgentState {
   completeSpan: (spanId: string, status: "completed" | "error", endedAt: string) => void;
   addEvent: (event: AgentEvent) => void;
   clearCompleted: () => void;
+  registerProject: (project: RegisteredProject) => void;
+  deactivateProject: (name: string) => void;
 }
 
-function rebuildActiveProjects(activeSpans: Map<string, AgentSpan>): Set<string> {
+function rebuildActiveProjects(
+  activeSpans: Map<string, AgentSpan>,
+  registeredProjects: Map<string, RegisteredProject>
+): Set<string> {
   const projects = new Set<string>();
   activeSpans.forEach((span) => projects.add(span.project_name));
+  registeredProjects.forEach((p) => {
+    if (p.status === "active") projects.add(p.name);
+  });
   return projects;
 }
 
@@ -30,6 +39,7 @@ export const useAgentStore = create<AgentState>((set) => ({
   completedSpans: [],
   spanEvents: new Map(),
   activeProjects: new Set(),
+  registeredProjects: new Map(),
   totalEventsToday: 0,
   totalErrors: 0,
 
@@ -39,7 +49,7 @@ export const useAgentStore = create<AgentState>((set) => ({
       newSpans.set(span.id, span);
       return {
         activeSpans: newSpans,
-        activeProjects: rebuildActiveProjects(newSpans),
+        activeProjects: rebuildActiveProjects(newSpans, state.registeredProjects),
       };
     }),
 
@@ -51,7 +61,7 @@ export const useAgentStore = create<AgentState>((set) => ({
       newSpans.set(spanId, { ...existing, ...updates });
       return {
         activeSpans: newSpans,
-        activeProjects: rebuildActiveProjects(newSpans),
+        activeProjects: rebuildActiveProjects(newSpans, state.registeredProjects),
       };
     }),
 
@@ -72,7 +82,7 @@ export const useAgentStore = create<AgentState>((set) => ({
       return {
         activeSpans: newActive,
         completedSpans: newCompleted,
-        activeProjects: rebuildActiveProjects(newActive),
+        activeProjects: rebuildActiveProjects(newActive, state.registeredProjects),
         totalErrors:
           status === "error" ? state.totalErrors + 1 : state.totalErrors,
       };
@@ -112,4 +122,26 @@ export const useAgentStore = create<AgentState>((set) => ({
     set(() => ({
       completedSpans: [],
     })),
+
+  registerProject: (project) =>
+    set((state) => {
+      const newRegistered = new Map(state.registeredProjects);
+      newRegistered.set(project.name, project);
+      return {
+        registeredProjects: newRegistered,
+        activeProjects: rebuildActiveProjects(state.activeSpans, newRegistered),
+      };
+    }),
+
+  deactivateProject: (name) =>
+    set((state) => {
+      const existing = state.registeredProjects.get(name);
+      if (!existing) return state;
+      const newRegistered = new Map(state.registeredProjects);
+      newRegistered.set(name, { ...existing, status: "inactive" });
+      return {
+        registeredProjects: newRegistered,
+        activeProjects: rebuildActiveProjects(state.activeSpans, newRegistered),
+      };
+    }),
 }));

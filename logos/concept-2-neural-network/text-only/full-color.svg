@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">NatriX Wordmark - Neural</title>
+  <defs>
+    <style>
+      .wordmark { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 48px; font-weight: 200; fill: #00FF41; letter-spacing: 10px; }
+      .dot { fill: #00FF41; opacity: 0.5; }
+      .bg { fill: #0A0A0A; }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect class="bg" width="300" height="80" rx="6"/>
+  <!-- Decorative node dots -->
+  <circle class="dot" cx="15" cy="40" r="2"/>
+  <circle class="dot" cx="285" cy="40" r="2"/>
+  <line x1="15" y1="40" x2="40" y2="40" stroke="#00FF41" stroke-width="0.5" opacity="0.3"/>
+  <line x1="260" y1="40" x2="285" y2="40" stroke="#00FF41" stroke-width="0.5" opacity="0.3"/>
+  <text x="150" y="54" class="wordmark" text-anchor="middle" filter="url(#glow)">NatriX</text>
+</svg>

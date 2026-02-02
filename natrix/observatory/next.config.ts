@@ -7,12 +7,9 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: [
           {
-            key: "X-Frame-Options",
-            value: "ALLOW-FROM http://localhost:3000",
-          },
-          {
             key: "Content-Security-Policy",
-            value: "frame-ancestors http://localhost:3000",
+            value:
+              "frame-ancestors http://localhost:3000 http://localhost:3001",
           },
         ],
       },

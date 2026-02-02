@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">NatriX Wordmark</title>
+  <defs>
+    <style>
+      .wordmark { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 48px; font-weight: 300; fill: #00FF41; letter-spacing: 8px; }
+      .bg { fill: #0A0A0A; }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect class="bg" width="300" height="80" rx="6"/>
+  <text x="150" y="54" class="wordmark" text-anchor="middle" filter="url(#glow)">NatriX</text>
+</svg>

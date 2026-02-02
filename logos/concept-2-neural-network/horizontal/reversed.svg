@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">NatriX Logo - Neural Network</title>
+  <desc id="logo-desc">NatriX neural network logo with connected nodes forming a brain-like pattern</desc>
+  <defs>
+    <style>
+      .node { fill: #00802A; }
+      .node-core { fill: #00802A; filter: url(#glow); }
+      .link { stroke: #00802A; stroke-width: 1.2; opacity: 0.4; }
+      .link-active { stroke: #00802A; stroke-width: 1.8; opacity: 0.8; }
+      .wordmark { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 42px; font-weight: 300; fill: #00802A; letter-spacing: 6px; }
+      .bg { fill: #F5F5F5; }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft-glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="400" height="120" rx="8"/>
+
+  <!-- Neural Network Icon -->
+  <g transform="translate(15, 10)">
+    <!-- Connection lines -->
+    <line class="link" x1="45" y1="50" x2="20" y2="20"/>
+    <line class="link" x1="45" y1="50" x2="20" y2="80"/>
+    <line class="link" x1="45" y1="50" x2="75" y2="25"/>
+    <line class="link" x1="45" y1="50" x2="75" y2="75"/>
+    <line class="link-active" x1="20" y1="20" x2="75" y2="25"/>
+    <line class="link-active" x1="20" y1="80" x2="75" y2="75"/>
+    <line class="link" x1="75" y1="25" x2="95" y2="50"/>
+    <line class="link" x1="75" y1="75" x2="95" y2="50"/>
+    <line class="link" x1="20" y1="20" x2="10" y2="50"/>
+    <line class="link" x1="20" y1="80" x2="10" y2="50"/>
+    <line class="link" x1="45" y1="50" x2="45" y2="15"/>
+    <line class="link" x1="45" y1="50" x2="45" y2="85"/>
+
+    <!-- Outer nodes -->
+    <circle class="node" cx="10" cy="50" r="3"/>
+    <circle class="node" cx="45" cy="15" r="2.5"/>
+    <circle class="node" cx="45" cy="85" r="2.5"/>
+    <circle class="node" cx="95" cy="50" r="3"/>
+
+    <!-- Mid nodes -->
+    <circle class="node-core" cx="20" cy="20" r="4.5"/>
+    <circle class="node-core" cx="20" cy="80" r="4.5"/>
+    <circle class="node-core" cx="75" cy="25" r="4.5"/>
+    <circle class="node-core" cx="75" cy="75" r="4.5"/>
+
+    <!-- Central hub node -->
+    <circle cx="45" cy="50" r="10" fill="none" stroke="#00802A" stroke-width="1.5" opacity="0.3"/>
+    <circle class="node-core" cx="45" cy="50" r="6.5"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="140" y="78" class="wordmark">NatriX</text>
+</svg>

@@ -1,7 +1,49 @@
+# Python
 __pycache__/
-assets/external/
 *.py[cod]
-.web
-.states
-*.db
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+.env
+
+# Reflex
+.reflex/
+.web/
+
+# Node.js
 node_modules/
+.next/
+.turbo/
+
+# Database
+data/*.db
+
+# IDE & Tools
+.claude/
+.context/
+.gsd/
+.mcp.json
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+nul
+
+# State & Logs
+.states/
+scripts/logs/
+*.log
+npm-debug.log*
+*.pkl

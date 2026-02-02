@@ -7,7 +7,8 @@ from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
 from natrix.services import events as event_svc
-from natrix.api.websocket import broadcast_event, broadcast_span
+from natrix.services import projects as projects_svc
+from natrix.api.websocket import broadcast_event, broadcast_span, broadcast_project
 
 router = APIRouter()
 
@@ -173,3 +174,67 @@ async def get_session_spans(session_id: str) -> JSONResponse:
     from natrix.services.spans import get_session_spans as _get_session_spans
     spans = _get_session_spans(session_id)
     return JSONResponse({"spans": spans})
+
+
+# -- Project endpoints --
+
+@router.post("/projects/register")
+async def register_project(request: Request) -> JSONResponse:
+    """Register a project (called by VS Code on folder open).
+
+    Expects JSON body with:
+    - project_name: str (required)
+    - project_dir: str (required)
+    """
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse({"error": "Invalid JSON"}, status_code=400)
+
+    project_name = body.get("project_name", "")
+    project_dir = body.get("project_dir", "")
+    if not project_name or not project_dir:
+        return JSONResponse(
+            {"error": "project_name and project_dir are required"},
+            status_code=400,
+        )
+
+    project = projects_svc.register_project(project_name, project_dir)
+
+    # Start timeout checker if not already running
+    await projects_svc.start_timeout_checker(broadcast_project)
+
+    try:
+        await broadcast_project("project:register", project)
+    except Exception:
+        pass
+
+    return JSONResponse({"ok": True, "project": project})
+
+
+@router.post("/projects/heartbeat")
+async def project_heartbeat(request: Request) -> JSONResponse:
+    """Heartbeat from a running VS Code project."""
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse({"error": "Invalid JSON"}, status_code=400)
+
+    project_name = body.get("project_name", "")
+    if not project_name:
+        return JSONResponse({"error": "project_name is required"}, status_code=400)
+
+    ok = projects_svc.heartbeat(project_name)
+    return JSONResponse({"ok": ok})
+
+
+@router.get("/projects")
+async def list_projects() -> JSONResponse:
+    """List all registered projects."""
+    return JSONResponse({"projects": projects_svc.get_all_projects()})
+
+
+@router.get("/projects/active")
+async def list_active_projects() -> JSONResponse:
+    """List only active projects."""
+    return JSONResponse({"projects": projects_svc.get_active_projects()})

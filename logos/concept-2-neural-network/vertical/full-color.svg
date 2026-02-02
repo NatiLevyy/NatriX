@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">NatriX Logo Vertical - Neural Network</title>
+  <defs>
+    <style>
+      .node { fill: #00FF41; }
+      .node-core { fill: #00FF41; filter: url(#glow); }
+      .link { stroke: #00FF41; stroke-width: 1.5; opacity: 0.35; }
+      .link-active { stroke: #00FF41; stroke-width: 2; opacity: 0.75; }
+      .wordmark { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 38px; font-weight: 300; fill: #00FF41; letter-spacing: 6px; }
+      .bg { fill: #0A0A0A; }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="200" height="260" rx="8"/>
+
+  <g transform="translate(30, 20)">
+    <!-- Lines -->
+    <line class="link" x1="70" y1="70" x2="25" y2="25"/>
+    <line class="link" x1="70" y1="70" x2="25" y2="115"/>
+    <line class="link" x1="70" y1="70" x2="115" y2="25"/>
+    <line class="link" x1="70" y1="70" x2="115" y2="115"/>
+    <line class="link-active" x1="25" y1="25" x2="115" y2="25"/>
+    <line class="link-active" x1="25" y1="115" x2="115" y2="115"/>
+    <line class="link" x1="115" y1="25" x2="135" y2="70"/>
+    <line class="link" x1="115" y1="115" x2="135" y2="70"/>
+    <line class="link" x1="25" y1="25" x2="5" y2="70"/>
+    <line class="link" x1="25" y1="115" x2="5" y2="70"/>
+    <line class="link" x1="70" y1="70" x2="70" y2="15"/>
+    <line class="link" x1="70" y1="70" x2="70" y2="125"/>
+
+    <!-- Outer -->
+    <circle class="node" cx="5" cy="70" r="4"/>
+    <circle class="node" cx="70" cy="15" r="3.5"/>
+    <circle class="node" cx="70" cy="125" r="3.5"/>
+    <circle class="node" cx="135" cy="70" r="4"/>
+
+    <!-- Mid -->
+    <circle class="node-core" cx="25" cy="25" r="6"/>
+    <circle class="node-core" cx="25" cy="115" r="6"/>
+    <circle class="node-core" cx="115" cy="25" r="6"/>
+    <circle class="node-core" cx="115" cy="115" r="6"/>
+
+    <!-- Hub -->
+    <circle cx="70" cy="70" r="14" fill="none" stroke="#00FF41" stroke-width="1.5" opacity="0.3"/>
+    <circle class="node-core" cx="70" cy="70" r="9"/>
+  </g>
+
+  <text x="100" y="215" class="wordmark" text-anchor="middle">NatriX</text>
+</svg>

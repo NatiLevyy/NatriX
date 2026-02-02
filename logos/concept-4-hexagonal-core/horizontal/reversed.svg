@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">NatriX Logo - Hexagonal Core</title>
+  <desc id="logo-desc">NatriX hexagonal core logo with geometric hexagon containing an N pattern</desc>
+  <defs>
+    <style>
+      .hex-outer { fill: none; stroke: #00802A; stroke-width: 2; opacity: 0.3; }
+      .hex-inner { fill: none; stroke: #00802A; stroke-width: 2.5; filter: url(#glow); }
+      .n-stroke { stroke: #00802A; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; filter: url(#glow); }
+      .wordmark { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 42px; font-weight: 300; fill: #00802A; letter-spacing: 6px; }
+      .bg { fill: #F5F5F5; }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="400" height="120" rx="8"/>
+
+  <!-- Hexagonal Icon -->
+  <g transform="translate(55, 60)">
+    <!-- Outer hex ring -->
+    <polygon class="hex-outer" points="0,-48 42,-24 42,24 0,48 -42,24 -42,-24"/>
+    <!-- Inner hex -->
+    <polygon class="hex-inner" points="0,-35 30,-17.5 30,17.5 0,35 -30,17.5 -30,-17.5"/>
+
+    <!-- N letter inside -->
+    <polyline class="n-stroke" points="-14,-18 -14,18 14,-18 14,18"/>
+
+    <!-- Corner accents -->
+    <circle cx="0" cy="-35" r="2" fill="#00802A" opacity="0.6"/>
+    <circle cx="30" cy="-17.5" r="2" fill="#00802A" opacity="0.6"/>
+    <circle cx="30" cy="17.5" r="2" fill="#00802A" opacity="0.6"/>
+    <circle cx="0" cy="35" r="2" fill="#00802A" opacity="0.6"/>
+    <circle cx="-30" cy="17.5" r="2" fill="#00802A" opacity="0.6"/>
+    <circle cx="-30" cy="-17.5" r="2" fill="#00802A" opacity="0.6"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="140" y="78" class="wordmark">NatriX</text>
+</svg>

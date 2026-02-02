@@ -26,8 +26,8 @@ def _observatory_fallback() -> rx.Component:
             ),
             rx.text(
                 _t(
-                    "The Observatory micro-frontend is not running on localhost:3001.",
-                    "ה-Observatory micro-frontend לא רץ על localhost:3001.",
+                    "The Observatory micro-frontend is not running on localhost:3002.",
+                    "ה-Observatory micro-frontend לא רץ על localhost:3002.",
                 ),
                 style={"color": "var(--text-secondary)", "fontSize": "14px", "textAlign": "center"},
             ),
@@ -99,7 +99,7 @@ def observability_page() -> rx.Component:
     return rx.box(
         # Observatory iframe
         rx.el.iframe(
-            src="http://localhost:3001",
+            src="http://localhost:3002",
             width="100%",
             height="100%",
             id="observatory-iframe",
@@ -128,7 +128,7 @@ def observability_page() -> rx.Component:
                     var theme = document.documentElement.dataset.theme || 'dark';
                     iframe.contentWindow.postMessage(
                         { type: 'theme', payload: { theme: theme } },
-                        'http://localhost:3001'
+                        'http://localhost:3002'
                     );
                 }
 
@@ -137,7 +137,7 @@ def observability_page() -> rx.Component:
                     var lang = document.documentElement.getAttribute('lang') || 'en';
                     iframe.contentWindow.postMessage(
                         { type: 'language', payload: { lang: lang } },
-                        'http://localhost:3001'
+                        'http://localhost:3002'
                     );
                 }
 
@@ -167,7 +167,7 @@ def observability_page() -> rx.Component:
 
                 // Listen for Observatory ready message
                 window.addEventListener('message', function(event) {
-                    if (event.origin !== 'http://localhost:3001') return;
+                    if (event.origin !== 'http://localhost:3002') return;
                     if (event.data && event.data.type === 'ready') {
                         loaded = true;
                         iframe.style.display = 'block';

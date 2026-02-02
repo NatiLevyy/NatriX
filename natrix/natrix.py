@@ -81,5 +81,20 @@ _events_api = FastAPI()
 _events_api.include_router(events_router)
 app._api.mount("/api", _events_api)
 
-# Mount Socket.IO WebSocket server at /ws
-app._api.mount("/ws", socket_app)
+# Mount Socket.IO: bypass socketio.ASGIApp (broken with Starlette sub-mounts)
+# and forward directly to the engineio handler via a thin ASGI adapter.
+from natrix.api.websocket import sio as _sio
+from starlette.routing import Mount as _Mount
+
+
+class _SocketIOAdapter:
+    """Thin ASGI adapter that forwards all requests to the engineio server."""
+
+    def __init__(self, sio_server):
+        self._sio = sio_server
+
+    async def __call__(self, scope, receive, send):
+        await self._sio.eio.handle_request(scope, receive, send)
+
+
+app._api.router.routes.insert(0, _Mount("/socket.io", app=_SocketIOAdapter(_sio)))

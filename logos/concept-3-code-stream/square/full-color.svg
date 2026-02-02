@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">NatriX Square - Code Stream</title>
+  <defs>
+    <style>
+      .stream-bright { stroke: #00FF41; fill: none; stroke-linecap: round; filter: url(#glow); }
+      .stream { stroke: #00FF41; fill: none; stroke-linecap: round; }
+      .wordmark { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 30px; font-weight: 300; fill: #00FF41; letter-spacing: 5px; }
+      .bg { fill: #0A0A0A; }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="200" height="200" rx="8"/>
+
+  <g transform="translate(35, 15)">
+    <path class="stream-bright" d="M5,8 Q32,8 65,55 Q98,102 125,102" stroke-width="3.5"/>
+    <path class="stream" d="M0,16 Q30,16 63,58 Q95,97 120,97" stroke-width="2" opacity="0.3"/>
+    <path class="stream-bright" d="M125,8 Q98,8 65,55 Q32,102 5,102" stroke-width="3.5"/>
+    <path class="stream" d="M120,16 Q95,16 67,58 Q35,97 10,97" stroke-width="2" opacity="0.3"/>
+
+    <circle cx="65" cy="55" r="6" fill="#00FF41" opacity="0.15"/>
+    <circle cx="65" cy="55" r="3" fill="#00FF41" filter="url(#glow)"/>
+
+    <text x="22" y="38" fill="#00FF41" opacity="0.12" font-family="Consolas, monospace" font-size="8">01</text>
+    <text x="88" y="35" fill="#00FF41" opacity="0.1" font-family="Consolas, monospace" font-size="7">11</text>
+    <text x="28" y="85" fill="#00FF41" opacity="0.1" font-family="Consolas, monospace" font-size="7">10</text>
+    <text x="85" y="88" fill="#00FF41" opacity="0.12" font-family="Consolas, monospace" font-size="8">01</text>
+  </g>
+
+  <text x="100" y="165" class="wordmark" text-anchor="middle">NatriX</text>
+</svg>

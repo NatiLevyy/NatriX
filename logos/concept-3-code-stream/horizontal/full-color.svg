@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">NatriX Logo - Code Stream</title>
+  <desc id="logo-desc">NatriX code stream logo with flowing lines converging into an X pattern</desc>
+  <defs>
+    <style>
+      .stream { stroke: #00FF41; fill: none; stroke-linecap: round; }
+      .stream-bright { stroke: #00FF41; fill: none; stroke-linecap: round; filter: url(#glow); }
+      .wordmark { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 42px; font-weight: 300; fill: #00FF41; letter-spacing: 6px; }
+      .bg { fill: #0A0A0A; }
+      .bracket { font-family: 'Consolas', 'Courier New', monospace; font-size: 60px; font-weight: 300; fill: #00FF41; opacity: 0.6; }
+    </style>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect class="bg" width="400" height="120" rx="8"/>
+
+  <!-- Code Stream X Icon -->
+  <g transform="translate(15, 10)">
+    <!-- X formed by crossing streams -->
+    <!-- Top-left to bottom-right -->
+    <path class="stream-bright" d="M5,10 Q25,10 50,50 Q75,90 95,90" stroke-width="3"/>
+    <path class="stream" d="M0,18 Q22,18 48,55 Q72,85 90,85" stroke-width="1.5" opacity="0.3"/>
+    <path class="stream" d="M10,5 Q30,5 55,45 Q78,82 98,95" stroke-width="1" opacity="0.2"/>
+
+    <!-- Top-right to bottom-left -->
+    <path class="stream-bright" d="M95,10 Q75,10 50,50 Q25,90 5,90" stroke-width="3"/>
+    <path class="stream" d="M90,18 Q72,18 52,55 Q30,85 10,85" stroke-width="1.5" opacity="0.3"/>
+    <path class="stream" d="M98,5 Q78,5 55,45 Q28,82 2,95" stroke-width="1" opacity="0.2"/>
+
+    <!-- Center glow point -->
+    <circle cx="50" cy="50" r="5" fill="#00FF41" opacity="0.15"/>
+    <circle cx="50" cy="50" r="2.5" fill="#00FF41" filter="url(#glow)"/>
+
+    <!-- Floating code bits -->
+    <text x="15" y="30" fill="#00FF41" opacity="0.15" font-family="Consolas, monospace" font-size="8">01</text>
+    <text x="70" y="25" fill="#00FF41" opacity="0.12" font-family="Consolas, monospace" font-size="7">11</text>
+    <text x="30" y="80" fill="#00FF41" opacity="0.1" font-family="Consolas, monospace" font-size="6">10</text>
+    <text x="65" y="85" fill="#00FF41" opacity="0.13" font-family="Consolas, monospace" font-size="7">01</text>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="145" y="78" class="wordmark">NatriX</text>
+</svg>
