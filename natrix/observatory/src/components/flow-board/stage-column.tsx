@@ -26,7 +26,8 @@ export function StageColumn({ config, spans, spanEvents }: StageColumnProps) {
       className={cn(
         "flex flex-col min-w-[220px] w-[220px] rounded-xl",
         "bg-white/[0.02] border border-white/[0.04]",
-        "transition-colors duration-200",
+        "hover:bg-white/[0.03] hover:border-white/[0.06]",
+        "transition-all duration-200",
         isOver && "border-cyan-500/30 bg-cyan-500/[0.03]"
       )}
     >

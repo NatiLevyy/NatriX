@@ -82,7 +82,8 @@ export function AgentCard({ span, events, stageConfig }: AgentCardProps) {
       className={cn(
         "rounded-lg border p-3 cursor-grab",
         "bg-white/[0.03] backdrop-blur-sm",
-        "hover:bg-white/[0.06] transition-colors duration-150",
+        "hover:bg-white/[0.06] hover:shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:-translate-y-0.5",
+        "transition-all duration-150",
         stageConfig.borderColor,
         isDragging && "opacity-60 z-50 shadow-xl"
       )}

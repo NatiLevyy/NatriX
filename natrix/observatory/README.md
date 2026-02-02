@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NatriX Observatory
 
-## Getting Started
+Mission Control for Claude Code Agents -- a real-time monitoring dashboard.
 
-First, run the development server:
+## Architecture
+
+Observatory is a Next.js micro-frontend embedded in the NatriX Reflex app via iframe.
+
+```
+NatriX (Reflex, :3000) --> iframe --> Observatory (Next.js, :3001)
+                                         |
+                          Socket.IO <--- FastAPI Backend (:8000)
+```
+
+### Views
+
+- **The Hive** -- Live terminal grid showing agent activity (xterm.js)
+- **The Constellation** -- Interactive agent hierarchy graph (React Flow)
+- **Flow Board** -- Kanban-style stage progression (dnd-kit)
+- **Mission Timeline** -- Gantt chart of parallel execution (gantt-task-react)
+
+## Prerequisites
+
+- Node.js 18+
+- Python 3.11+ (for NatriX backend)
+- npm or pnpm
+
+## Setup
+
+```bash
+cd natrix/observatory
+npm install
+```
+
+## Development
+
+Start the Observatory dev server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This starts on **http://localhost:3001**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running with NatriX
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Start the NatriX backend + frontend:
+   ```bash
+   # From project root
+   reflex run
+   ```
+   This starts NatriX on **http://localhost:3000** and the API on **http://localhost:8000**.
 
-## Learn More
+2. Start Observatory (in a separate terminal):
+   ```bash
+   cd natrix/observatory
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. Open **http://localhost:3000/observability** to see Observatory embedded in NatriX.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Both servers must be running simultaneously. They communicate via:
+- **Socket.IO** (Observatory <-> Backend on :8000)
+- **postMessage** (NatriX host <-> Observatory iframe)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Testing with Simulated Events
 
-## Deploy on Vercel
+A test script simulates a realistic multi-agent scenario:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# Requires the 'requests' package
+pip install requests
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Run the simulation (backend must be running on :8000)
+python test-events.py
+```
+
+The script creates:
+1. A main agent session
+2. Tool events (Read, Grep, Glob, Edit, Write, Bash)
+3. Two sub-agent spawns (Explore, Plan)
+4. Sub-agent events and completions
+5. A test error event
+6. Session completion
+
+Watch all 4 views update in real-time as events flow in.
+
+### Custom backend URL
+
+```bash
+python test-events.py --url http://localhost:9000
+```
+
+## Project Structure
+
+```
+src/
+  app/              # Next.js app router
+    page.tsx        # Main dashboard layout
+    layout.tsx      # Root layout (fonts, providers)
+    providers.tsx   # Socket.IO + postMessage setup
+    globals.css     # Design system + animations
+  components/
+    shell/          # Layout: KPI bar, nav, sidebar, timeline strip
+    hive/           # Terminal grid view
+    constellation/  # Agent graph view
+    flow-board/     # Kanban board view
+    timeline/       # Gantt timeline view
+    ui/             # shadcn/ui primitives
+  stores/           # Zustand state management
+  lib/              # Socket.IO client, formatters, utils
+  types/            # TypeScript interfaces
+```
+
+## Port Configuration
+
+| Service      | Port  |
+|-------------|-------|
+| NatriX      | 3000  |
+| Observatory | 3001  |
+| Backend API | 8000  |
+
+## Theme Sync
+
+Observatory receives theme (dark/light) and language (en/he) from the NatriX host via `postMessage`. RTL layout is supported when language is Hebrew.

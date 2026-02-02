@@ -49,7 +49,7 @@ export function HiveGrid() {
   return (
     <div
       className={cn(
-        "grid gap-4 p-4 flex-1 auto-rows-min content-start",
+        "grid gap-3 p-4 flex-1 auto-rows-min content-start hive-bg",
         "grid-cols-1 md:grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3"
       )}
       style={{
@@ -64,20 +64,21 @@ export function HiveGrid() {
               key={span.id}
               layout
               layoutId={`terminal-${span.id}`}
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: -20 }}
+              exit={{ opacity: 0, scale: 0.9, y: -12 }}
               transition={{
                 layout: { type: "spring", stiffness: 300, damping: 30 },
                 opacity: { duration: 0.2 },
-                scale: { duration: 0.2 },
+                scale: { type: "spring", stiffness: 400, damping: 25 },
               }}
               className={cn(
                 "relative flex flex-col rounded-lg overflow-hidden",
                 "border border-white/[0.06]",
                 "bg-[#0c0c1d]/60 backdrop-blur-xl",
                 "shadow-[0_0_30px_-5px_rgba(6,182,212,0.08)]",
-                "hover:border-white/[0.1] transition-colors duration-300",
+                "hover:border-white/[0.1] hover:shadow-[0_0_40px_-5px_rgba(6,182,212,0.12)]",
+                "transition-all duration-300",
                 isMinimized ? "h-auto" : "min-h-[280px] max-h-[500px]"
               )}
             >

@@ -136,27 +136,38 @@ export function CompletedSidebar() {
 
   if (collapsed) {
     return (
-      <div className="flex flex-col items-center py-3 px-1 border-l border-white/5 bg-[#0a0a1a]/50">
+      <motion.div
+        initial={{ width: 36, opacity: 0 }}
+        animate={{ width: 36, opacity: 1 }}
+        exit={{ width: 0, opacity: 0 }}
+        className="flex flex-col items-center py-3 px-1 border-l border-white/[0.05] glass-sidebar"
+      >
         <button
           onClick={() => setCollapsed(false)}
-          className="p-1.5 rounded-md hover:bg-white/5 transition-colors text-white/30 hover:text-white/60"
+          className="p-1.5 rounded-md hover:bg-white/5 transition-colors text-white/30 hover:text-white/60 btn-interactive"
           title="Show completed"
         >
           <PanelRightOpen className="h-4 w-4" />
         </button>
         {completedSpans.length > 0 && (
-          <span className="text-[10px] text-white/30 mt-2 writing-mode-vertical">
+          <span className="text-[10px] text-white/30 mt-2">
             {completedSpans.length}
           </span>
         )}
-      </div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="w-[280px] flex-shrink-0 border-l border-white/5 bg-[#0a0a1a]/50 flex flex-col">
+    <motion.div
+      initial={{ width: 0, opacity: 0 }}
+      animate={{ width: 280, opacity: 1 }}
+      exit={{ width: 0, opacity: 0 }}
+      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+      className="flex-shrink-0 border-l border-white/[0.05] glass-sidebar flex flex-col overflow-hidden"
+    >
       {/* Header */}
-      <div className="flex items-center justify-between px-3 py-2.5 border-b border-white/5">
+      <div className="flex items-center justify-between px-3 py-2.5 border-b border-white/[0.05]">
         <div className="flex items-center gap-2">
           <h3 className="text-xs font-medium text-white/50 font-[family-name:var(--font-jetbrains-mono)]">
             Completed
@@ -171,7 +182,7 @@ export function CompletedSidebar() {
           {completedSpans.length > 0 && (
             <button
               onClick={clearCompleted}
-              className="p-1 rounded hover:bg-white/5 transition-colors text-white/20 hover:text-white/50"
+              className="p-1 rounded hover:bg-white/5 transition-colors text-white/20 hover:text-white/50 btn-interactive"
               title="Clear completed"
             >
               <Trash2 className="h-3 w-3" />
@@ -179,7 +190,7 @@ export function CompletedSidebar() {
           )}
           <button
             onClick={() => setCollapsed(true)}
-            className="p-1 rounded hover:bg-white/5 transition-colors text-white/20 hover:text-white/50"
+            className="p-1 rounded hover:bg-white/5 transition-colors text-white/20 hover:text-white/50 btn-interactive"
             title="Collapse sidebar"
           >
             <PanelRightClose className="h-3.5 w-3.5" />
@@ -203,6 +214,6 @@ export function CompletedSidebar() {
           )}
         </div>
       </ScrollArea>
-    </div>
+    </motion.div>
   );
 }
